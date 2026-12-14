@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #6B1D2F;
+  --color-burgundy-dark: #521523;
+  --color-burgundy-light: #8A2940;
+  --color-burgundy-tint: #F8EEF0;
+  --color-surface: #FFFFFF;
+  --color-ink: #1A1215;
+  --color-muted: #6B5E62;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
