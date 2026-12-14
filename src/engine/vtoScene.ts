@@ -22,9 +22,9 @@ const BASE_SEAT_OFFSET_Z = -0.015;
 const BASE_SEAT_ROTATION_X = 0.03;
 
 const MIN_EXPOSURE = 0.55;
-const MAX_EXPOSURE = 1.15;
-const MIN_ENV_INTENSITY = 0.45;
-const MAX_ENV_INTENSITY = 1.2;
+const MAX_EXPOSURE = 1.05;
+const MIN_ENV_SCALE = 0.5;
+const MAX_ENV_SCALE = 1.0;
 
 export interface VtoSceneOptions {
   container: HTMLElement;
@@ -126,52 +126,14 @@ class AmbientLightSampler {
   }
 }
 
-function createContactShadowMesh(): {
-  mesh: THREE.Mesh;
-  geometry: THREE.PlaneGeometry;
-  material: THREE.MeshBasicMaterial;
-  texture: THREE.CanvasTexture;
-} {
-  const shadowCanvas = document.createElement('canvas');
-  shadowCanvas.width = 64;
-  shadowCanvas.height = 64;
-  const ctx = shadowCanvas.getContext('2d');
-
-  if (ctx) {
-    const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
-    grad.addColorStop(0, 'rgba(26, 15, 13, 0.22)');
-    grad.addColorStop(0.5, 'rgba(26, 15, 13, 0.11)');
-    grad.addColorStop(1, 'rgba(26, 15, 13, 0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 64, 64);
-  }
-
-  const texture = new THREE.CanvasTexture(shadowCanvas);
-  const geometry = new THREE.PlaneGeometry(0.124, 0.052);
-  const material = new THREE.MeshBasicMaterial({
-    map: texture,
-    transparent: true,
-    opacity: 1,
-    depthWrite: false,
-    depthTest: true,
-  });
-
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.name = 'EyewearContactShadow';
-  mesh.renderOrder = 1;
-  mesh.position.set(0, -0.012, -0.014);
-
-  return { mesh, geometry, material, texture };
-}
-
 function computeFrameWidthRatio(measurements?: FrameMeasurements): number {
   if (!measurements) return 1;
   const opticalWidthMm =
     measurements.lensWidthMm * 2 + (measurements.bridgeWidthMm ?? 17) + 18;
   return THREE.MathUtils.clamp(
     opticalWidthMm / REFERENCE_FRAME_WIDTH_MM,
-    0.82,
-    1.18,
+    0.92,
+    1.08,
   );
 }
 
@@ -187,10 +149,8 @@ export class VtoScene {
   private keyLight: THREE.DirectionalLight | null = null;
   private fillLight: THREE.DirectionalLight | null = null;
   private readonly ambientSampler = new AmbientLightSampler();
-  private currentEnvIntensity = 1.0;
-  private appliedEnvIntensity = -1;
-
-  private contactShadow: ReturnType<typeof createContactShadowMesh> | null = null;
+  private currentEnvScale = 0.85;
+  private appliedEnvScale = -1;
 
   private readonly loader = new GLTFLoader();
   private readonly modelCache = new Map<string, THREE.Group>();
@@ -242,7 +202,7 @@ export class VtoScene {
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 0.95;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setClearColor(0x000000, 0);
 
@@ -253,21 +213,19 @@ export class VtoScene {
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    this.hemiLight = new THREE.HemisphereLight(0xffffff, 0x4b3b40, 0.75);
-    this.keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    this.hemiLight = new THREE.HemisphereLight(0xffffff, 0x4b3b40, 0.45);
+    this.keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
     this.keyLight.position.set(0.35, 0.75, 1.0);
-    this.fillLight = new THREE.DirectionalLight(0xfff5f7, 0.45);
+    this.fillLight = new THREE.DirectionalLight(0xfff5f7, 0.25);
     this.fillLight.position.set(-0.6, 0.2, 0.8);
     this.scene.add(this.hemiLight, this.keyLight, this.fillLight);
 
-    this.contactShadow = createContactShadowMesh();
     this.glassesSeatGroup.position.set(
       0,
       BASE_SEAT_OFFSET_Y,
       BASE_SEAT_OFFSET_Z,
     );
     this.glassesSeatGroup.rotation.set(BASE_SEAT_ROTATION_X, 0, 0);
-    this.glassesSeatGroup.add(this.contactShadow.mesh);
     this.glassesSeatGroup.add(this.calibrationGroup);
 
     this.faceAnchorGroup.visible = false;
@@ -369,7 +327,7 @@ export class VtoScene {
       this.calibrationGroup.remove(this.activeGlassesGroup);
     }
     this.activeGlassesGroup = normalized;
-    this.applyEnvIntensityToActiveModel(this.currentEnvIntensity);
+    this.applyEnvIntensityToActiveModel(this.currentEnvScale);
     this.calibrationGroup.add(normalized);
     this.applyCalibration(calibration);
     this.render();
@@ -496,17 +454,17 @@ export class VtoScene {
 
     const luma = this.ambientSampler.targetLuma;
     const targetExposure = THREE.MathUtils.clamp(
-      MIN_EXPOSURE + luma * 0.72,
+      MIN_EXPOSURE + luma * 0.6,
       MIN_EXPOSURE,
       MAX_EXPOSURE,
     );
-    const targetEnv = THREE.MathUtils.clamp(
-      MIN_ENV_INTENSITY + luma * 0.88,
-      MIN_ENV_INTENSITY,
-      MAX_ENV_INTENSITY,
+    const targetEnvScale = THREE.MathUtils.clamp(
+      MIN_ENV_SCALE + luma * 0.65,
+      MIN_ENV_SCALE,
+      MAX_ENV_SCALE,
     );
-    const targetHemi = THREE.MathUtils.clamp(0.42 + luma * 0.45, 0.42, 0.88);
-    const targetKey = THREE.MathUtils.clamp(0.65 + luma * 0.85, 0.65, 1.5);
+    const targetHemi = THREE.MathUtils.clamp(0.28 + luma * 0.27, 0.28, 0.55);
+    const targetKey = THREE.MathUtils.clamp(0.5 + luma * 0.45, 0.5, 0.95);
 
     const lerpRate = immediate ? 1 : 0.08;
     this.renderer.toneMappingExposure = THREE.MathUtils.lerp(
@@ -514,9 +472,9 @@ export class VtoScene {
       targetExposure,
       lerpRate,
     );
-    this.currentEnvIntensity = THREE.MathUtils.lerp(
-      this.currentEnvIntensity,
-      targetEnv,
+    this.currentEnvScale = THREE.MathUtils.lerp(
+      this.currentEnvScale,
+      targetEnvScale,
       lerpRate,
     );
     this.hemiLight.intensity = THREE.MathUtils.lerp(
@@ -536,15 +494,15 @@ export class VtoScene {
 
     if (
       immediate ||
-      Math.abs(this.currentEnvIntensity - this.appliedEnvIntensity) > 0.02
+      Math.abs(this.currentEnvScale - this.appliedEnvScale) > 0.02
     ) {
-      this.applyEnvIntensityToActiveModel(this.currentEnvIntensity);
+      this.applyEnvIntensityToActiveModel(this.currentEnvScale);
     }
   }
 
-  private applyEnvIntensityToActiveModel(intensity: number): void {
+  private applyEnvIntensityToActiveModel(envScale: number): void {
     if (!this.activeGlassesGroup) return;
-    this.appliedEnvIntensity = intensity;
+    this.appliedEnvScale = envScale;
 
     this.activeGlassesGroup.traverse((node) => {
       if (!(node instanceof THREE.Mesh)) return;
@@ -554,7 +512,12 @@ export class VtoScene {
 
       for (const material of materials) {
         if (material && 'envMapIntensity' in material) {
-          (material as THREE.MeshStandardMaterial).envMapIntensity = intensity;
+          const baseEnv =
+            typeof material.userData.baseEnvMapIntensity === 'number'
+              ? material.userData.baseEnvMapIntensity
+              : 0.72;
+          (material as THREE.MeshStandardMaterial).envMapIntensity =
+            baseEnv * envScale;
         }
       }
     });
@@ -763,13 +726,6 @@ export class VtoScene {
     }
     this.modelCache.clear();
 
-    if (this.contactShadow) {
-      this.contactShadow.geometry.dispose();
-      this.contactShadow.material.dispose();
-      this.contactShadow.texture.dispose();
-      this.contactShadow = null;
-    }
-
     this.headOccluder.dispose();
     this.scene.clear();
     this.envRenderTarget?.dispose();
@@ -778,7 +734,7 @@ export class VtoScene {
     this.hemiLight = null;
     this.keyLight = null;
     this.fillLight = null;
-    this.appliedEnvIntensity = -1;
+    this.appliedEnvScale = -1;
 
     if (this.renderer) {
       const canvas = this.renderer.domElement;
