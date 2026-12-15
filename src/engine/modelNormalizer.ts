@@ -105,7 +105,7 @@ function createProceduralLenses(scaledSize: THREE.Vector3): THREE.Mesh[] {
   const material = new THREE.MeshBasicMaterial({
     map: texture,
     transparent: true,
-    opacity: 0.14,
+    opacity: 0.09,
     depthWrite: false,
     blending: THREE.NormalBlending,
     side: THREE.DoubleSide,
