@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
-import { Glasses, Ruler, Sparkles, X } from 'lucide-react';
+import { Camera, Glasses, Heart, Ruler, ShoppingBag, Sparkles, Upload, X } from 'lucide-react';
 import { ActionBar } from './components/ActionBar';
 import { CalibrationPanel } from './components/CalibrationPanel';
 import { ColorSwatches } from './components/ColorSwatches';
@@ -29,6 +29,7 @@ export function App() {
   const [activeSku, setActiveSku] = useState<string | null>(null);
   const [calibrations, setCalibrations] = useState<Record<string, ModelCalibration>>({});
   const [showHeadOccluder, setShowHeadOccluder] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [faceShape, setFaceShape] = useState<FaceShapeInsight | null>(null);
   const [wishlistSkus, setWishlistSkus] = useState<Set<string>>(() => new Set());
   const [photoPreviewUrl, setPhotoPreviewUrl] = useState<string | null>(null);
@@ -105,6 +106,15 @@ export function App() {
     const timer = window.setTimeout(() => setToastMessage(null), 2400);
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
+
+  useEffect(() => {
+    if (!isExpanded) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsExpanded(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isExpanded]);
 
   const activeFamily: FrameFamily | null = useMemo(() => {
     if (!catalog || !activeFamilyId) return null;
@@ -271,36 +281,135 @@ export function App() {
             </div>
           </main>
         ) : (
-          <div className="flex min-h-0 flex-1 flex-col md:grid md:grid-cols-[minmax(0,1.85fr)_minmax(320px,1fr)] md:gap-5">
-            {/* Left (~65% on desktop) / Full-bleed top (mobile) */}
+          <div
+            className={`flex min-h-0 flex-1 flex-col md:grid md:gap-5 ${
+              isExpanded
+                ? 'md:grid-cols-1'
+                : 'md:grid-cols-[minmax(0,1.85fr)_minmax(320px,1fr)]'
+            }`}
+          >
+            {/* Left (~65% studio, 100% expanded on desktop) / Full-bleed top (mobile) */}
             <main className="relative flex min-h-0 flex-1 flex-col">
               <TryOnViewport
                 activeFamily={activeFamily}
                 activeVariant={activeVariant}
                 activeCalibration={activeCalibration}
                 showHeadOccluder={showHeadOccluder}
+                isExpanded={isExpanded}
                 wishlisted={isWishlisted}
                 photoPreviewUrl={photoPreviewUrl}
                 snapshotCaptureRef={snapshotCaptureRef}
                 onSnapshot={handleSnapshot}
                 onUploadPhoto={handleOpenPhotoUpload}
                 onToggleWishlist={handleToggleWishlist}
+                onToggleExpand={() => setIsExpanded((prev) => !prev)}
                 onFaceShapeDetected={setFaceShape}
                 onCameraResumed={clearPhotoPreview}
               />
 
+              {/* Immersive wide-view floating bottom frame, color & quick action dock */}
+              {isExpanded && (
+                <div className="pointer-events-none absolute inset-x-4 bottom-4 z-30 hidden justify-center md:flex">
+                  <div className="pointer-events-auto flex w-full max-w-4xl flex-col gap-2.5 rounded-2xl border border-burgundy/15 bg-white/92 p-3 shadow-lg backdrop-blur-md">
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <ColorSwatches
+                          variants={activeFamily?.variants ?? []}
+                          activeSku={activeSku}
+                          inline
+                          onSelectVariant={handleSelectVariant}
+                        />
+                      </div>
+
+                      {faceShape && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-burgundy-tint px-2.5 py-1 text-[11px] font-medium text-burgundy">
+                          <Sparkles className="h-3 w-3" />
+                          {faceShape.shape}
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <div className="min-w-0 flex-1">
+                        <FrameCarousel
+                          families={catalog?.families ?? []}
+                          activeFamilyId={activeFamilyId}
+                          inline
+                          onSelectFamily={handleSelectFamily}
+                        />
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={handleSnapshot}
+                          disabled={!activeVariant}
+                          aria-label="Take snapshot"
+                          title="Take snapshot"
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white text-ink transition hover:border-burgundy/40 hover:text-burgundy disabled:opacity-40"
+                        >
+                          <Camera className="h-4 w-4" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleOpenPhotoUpload}
+                          aria-label="Upload photo"
+                          title="Upload photo"
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-stone-200 bg-white text-ink transition hover:border-burgundy/40 hover:text-burgundy"
+                        >
+                          <Upload className="h-4 w-4" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleToggleWishlist}
+                          disabled={!activeVariant}
+                          aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
+                          aria-pressed={isWishlisted}
+                          title="Wishlist"
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition disabled:opacity-40 ${
+                            isWishlisted
+                              ? 'border-burgundy bg-burgundy-tint text-burgundy'
+                              : 'border-stone-200 bg-white text-ink hover:border-burgundy/40 hover:text-burgundy'
+                          }`}
+                        >
+                          <Heart className={`h-4 w-4 ${isWishlisted ? 'fill-current' : ''}`} />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleAddToCart}
+                          disabled={!activeVariant}
+                          className="inline-flex h-10 items-center gap-2 rounded-xl bg-burgundy px-4 text-xs font-semibold text-white transition hover:bg-burgundy-dark disabled:opacity-40"
+                        >
+                          <ShoppingBag className="h-4 w-4" />
+                          <span>Add to Cart</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {toastMessage && (
                 <div
                   role="status"
-                  className="pointer-events-none absolute bottom-3 left-1/2 z-40 -translate-x-1/2 rounded-full bg-burgundy px-3.5 py-1.5 text-xs font-medium text-white shadow-md md:bottom-16"
+                  className={`pointer-events-none absolute bottom-3 left-1/2 z-40 -translate-x-1/2 rounded-full bg-burgundy px-3.5 py-1.5 text-xs font-medium text-white shadow-md ${
+                    isExpanded ? 'md:bottom-36' : 'md:bottom-16'
+                  }`}
                 >
                   {toastMessage}
                 </div>
               )}
             </main>
 
-            {/* Right (~35% sidebar on desktop) / Bottom drawer (mobile) */}
-            <aside className="flex shrink-0 flex-col bg-white md:min-h-0 md:overflow-hidden md:rounded-2xl md:border md:border-stone-200 md:shadow-sm">
+            {/* Right (~35% sidebar on desktop, hidden in wide mode) / Bottom drawer (mobile) */}
+            <aside
+              className={`flex shrink-0 flex-col bg-white md:min-h-0 md:overflow-hidden md:rounded-2xl md:border md:border-stone-200 md:shadow-sm ${
+                isExpanded ? 'md:hidden' : ''
+              }`}
+            >
               <div className="max-h-[46dvh] overflow-y-auto md:max-h-none md:flex-1 md:space-y-4 md:py-4">
                 {activeFamily && activeVariant && (
                   <div className="mx-4 hidden rounded-xl border border-burgundy/15 bg-burgundy-tint/50 p-3.5 md:block">

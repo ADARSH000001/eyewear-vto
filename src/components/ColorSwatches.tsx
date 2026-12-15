@@ -3,12 +3,14 @@ import type { FrameVariant } from '../types/catalog';
 interface ColorSwatchesProps {
   variants: FrameVariant[];
   activeSku: string | null;
+  inline?: boolean;
   onSelectVariant: (variant: FrameVariant) => void;
 }
 
 export function ColorSwatches({
   variants,
   activeSku,
+  inline = false,
   onSelectVariant,
 }: ColorSwatchesProps) {
   if (variants.length === 0) return null;
@@ -17,7 +19,11 @@ export function ColorSwatches({
     <div
       role="group"
       aria-label="Frame color options"
-      className="no-scrollbar flex items-center gap-2 overflow-x-auto px-4 py-2 md:flex-wrap md:overflow-visible md:py-0"
+      className={
+        inline
+          ? 'no-scrollbar flex items-center gap-1.5 overflow-x-auto'
+          : 'no-scrollbar flex items-center gap-2 overflow-x-auto px-4 py-2 md:flex-wrap md:overflow-visible md:py-0'
+      }
     >
       {variants.map((variant) => {
         const isSelected = variant.sku === activeSku;

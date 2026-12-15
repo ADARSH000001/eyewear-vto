@@ -21,10 +21,10 @@ const BASE_SEAT_OFFSET_Y = -0.0045;
 const BASE_SEAT_OFFSET_Z = -0.015;
 const BASE_SEAT_ROTATION_X = 0.03;
 
-const MIN_EXPOSURE = 0.55;
-const MAX_EXPOSURE = 1.05;
-const MIN_ENV_SCALE = 0.5;
-const MAX_ENV_SCALE = 1.0;
+const MIN_EXPOSURE = 0.65;
+const MAX_EXPOSURE = 1.0;
+const MIN_ENV_INTENSITY = 0.35;
+const MAX_ENV_INTENSITY = 0.65;
 
 export interface VtoSceneOptions {
   container: HTMLElement;
@@ -54,7 +54,10 @@ class AmbientLightSampler {
   private readonly ctx: CanvasRenderingContext2D | null;
   private lastSampleMs = -1;
 
-  targetLuma = 0.65;
+  targetLuma = 0.55;
+  targetMinLuma = 0.08;
+  targetMaxLuma = 0.9;
+  targetContrast = 0.82;
   readonly targetTint = new THREE.Color(1, 1, 1);
 
   constructor() {
@@ -102,21 +105,32 @@ class AmbientLightSampler {
     let sumR = 0;
     let sumG = 0;
     let sumB = 0;
+    let minLuma = 1;
+    let maxLuma = 0;
     for (let i = 0; i < data.length; i += 4) {
-      sumR += data[i] ?? 0;
-      sumG += data[i + 1] ?? 0;
-      sumB += data[i + 2] ?? 0;
+      const pr = (data[i] ?? 0) / 255;
+      const pg = (data[i + 1] ?? 0) / 255;
+      const pb = (data[i + 2] ?? 0) / 255;
+      const pLuma = 0.2126 * pr + 0.7152 * pg + 0.0722 * pb;
+      if (pLuma < minLuma) minLuma = pLuma;
+      if (pLuma > maxLuma) maxLuma = pLuma;
+      sumR += pr;
+      sumG += pg;
+      sumB += pb;
     }
 
-    const r = sumR / (pixelCount * 255);
-    const g = sumG / (pixelCount * 255);
-    const b = sumB / (pixelCount * 255);
+    const r = sumR / pixelCount;
+    const g = sumG / pixelCount;
+    const b = sumB / pixelCount;
 
     this.targetLuma = THREE.MathUtils.clamp(
       0.2126 * r + 0.7152 * g + 0.0722 * b,
       0,
       1,
     );
+    this.targetMinLuma = THREE.MathUtils.clamp(minLuma, 0, 1);
+    this.targetMaxLuma = THREE.MathUtils.clamp(maxLuma, 0, 1);
+    this.targetContrast = THREE.MathUtils.clamp(maxLuma - minLuma, 0, 1);
 
     // Subtle 40% tint blend toward room light so materials stay natural.
     const maxCh = Math.max(r, g, b, 0.05);
@@ -149,8 +163,8 @@ export class VtoScene {
   private keyLight: THREE.DirectionalLight | null = null;
   private fillLight: THREE.DirectionalLight | null = null;
   private readonly ambientSampler = new AmbientLightSampler();
-  private currentEnvScale = 0.85;
-  private appliedEnvScale = -1;
+  private currentEnvIntensity = 0.5;
+  private appliedEnvIntensity = -1;
 
   private readonly loader = new GLTFLoader();
   private readonly modelCache = new Map<string, THREE.Group>();
@@ -202,7 +216,7 @@ export class VtoScene {
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 0.95;
+    this.renderer.toneMappingExposure = 0.85;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setClearColor(0x000000, 0);
 
@@ -213,10 +227,10 @@ export class VtoScene {
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    this.hemiLight = new THREE.HemisphereLight(0xffffff, 0x4b3b40, 0.45);
-    this.keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
+    this.hemiLight = new THREE.HemisphereLight(0xffffff, 0x4b3b40, 0.68);
+    this.keyLight = new THREE.DirectionalLight(0xffffff, 0.48);
     this.keyLight.position.set(0.35, 0.75, 1.0);
-    this.fillLight = new THREE.DirectionalLight(0xfff5f7, 0.25);
+    this.fillLight = new THREE.DirectionalLight(0xfff5f7, 0.18);
     this.fillLight.position.set(-0.6, 0.2, 0.8);
     this.scene.add(this.hemiLight, this.keyLight, this.fillLight);
 
@@ -327,7 +341,7 @@ export class VtoScene {
       this.calibrationGroup.remove(this.activeGlassesGroup);
     }
     this.activeGlassesGroup = normalized;
-    this.applyEnvIntensityToActiveModel(this.currentEnvScale);
+    this.applyEnvIntensityToActiveModel(this.currentEnvIntensity);
     this.calibrationGroup.add(normalized);
     this.applyCalibration(calibration);
     this.render();
@@ -453,18 +467,25 @@ export class VtoScene {
     }
 
     const luma = this.ambientSampler.targetLuma;
+    const blackFloor = this.ambientSampler.targetMinLuma;
+    const haze = 1 - THREE.MathUtils.clamp(this.ambientSampler.targetContrast / 0.85, 0, 1);
+
     const targetExposure = THREE.MathUtils.clamp(
-      MIN_EXPOSURE + luma * 0.6,
+      MIN_EXPOSURE + luma * 0.35 + blackFloor * 0.08,
       MIN_EXPOSURE,
       MAX_EXPOSURE,
     );
-    const targetEnvScale = THREE.MathUtils.clamp(
-      MIN_ENV_SCALE + luma * 0.65,
-      MIN_ENV_SCALE,
-      MAX_ENV_SCALE,
+    const targetEnv = THREE.MathUtils.clamp(
+      MIN_ENV_INTENSITY + luma * 0.3,
+      MIN_ENV_INTENSITY,
+      MAX_ENV_INTENSITY,
     );
-    const targetHemi = THREE.MathUtils.clamp(0.28 + luma * 0.27, 0.28, 0.55);
-    const targetKey = THREE.MathUtils.clamp(0.5 + luma * 0.45, 0.5, 0.95);
+    const targetHemi = THREE.MathUtils.clamp(
+      0.55 + luma * 0.22 + (haze + blackFloor) * 0.08,
+      0.55,
+      0.85,
+    );
+    const targetKey = THREE.MathUtils.clamp(0.35 + luma * 0.3, 0.35, 0.65);
 
     const lerpRate = immediate ? 1 : 0.08;
     this.renderer.toneMappingExposure = THREE.MathUtils.lerp(
@@ -472,9 +493,9 @@ export class VtoScene {
       targetExposure,
       lerpRate,
     );
-    this.currentEnvScale = THREE.MathUtils.lerp(
-      this.currentEnvScale,
-      targetEnvScale,
+    this.currentEnvIntensity = THREE.MathUtils.lerp(
+      this.currentEnvIntensity,
+      targetEnv,
       lerpRate,
     );
     this.hemiLight.intensity = THREE.MathUtils.lerp(
@@ -494,15 +515,15 @@ export class VtoScene {
 
     if (
       immediate ||
-      Math.abs(this.currentEnvScale - this.appliedEnvScale) > 0.02
+      Math.abs(this.currentEnvIntensity - this.appliedEnvIntensity) > 0.015
     ) {
-      this.applyEnvIntensityToActiveModel(this.currentEnvScale);
+      this.applyEnvIntensityToActiveModel(this.currentEnvIntensity);
     }
   }
 
-  private applyEnvIntensityToActiveModel(envScale: number): void {
+  private applyEnvIntensityToActiveModel(envIntensity: number): void {
     if (!this.activeGlassesGroup) return;
-    this.appliedEnvScale = envScale;
+    this.appliedEnvIntensity = envIntensity;
 
     this.activeGlassesGroup.traverse((node) => {
       if (!(node instanceof THREE.Mesh)) return;
@@ -511,13 +532,11 @@ export class VtoScene {
         : [node.material];
 
       for (const material of materials) {
-        if (material && 'envMapIntensity' in material) {
-          const baseEnv =
-            typeof material.userData.baseEnvMapIntensity === 'number'
-              ? material.userData.baseEnvMapIntensity
-              : 0.72;
-          (material as THREE.MeshStandardMaterial).envMapIntensity =
-            baseEnv * envScale;
+        if (material && 'envMapIntensity' in material && !material.userData.isProceduralLens) {
+          const isTransparentLens = material.transparent && material.opacity < 0.9;
+          (material as THREE.MeshStandardMaterial).envMapIntensity = isTransparentLens
+            ? Math.min(0.85, envIntensity * 1.25)
+            : envIntensity;
         }
       }
     });
@@ -616,7 +635,7 @@ export class VtoScene {
     const templeSpan3DMeters = Math.hypot(spanX, spanY, spanZ);
 
     const targetFrameMeters =
-      templeSpan3DMeters * 0.9 * this.activeFrameWidthRatio;
+      templeSpan3DMeters * 0.98 * this.activeFrameWidthRatio;
     const scale = THREE.MathUtils.clamp(
       targetFrameMeters / DEFAULT_EYEWEAR_WIDTH_M,
       0.58,
@@ -705,7 +724,11 @@ export class VtoScene {
       ctx.translate(width, 0);
       ctx.scale(-1, 1);
     }
+    ctx.filter = 'blur(0.35px) contrast(0.94) saturate(0.95)';
+    ctx.globalAlpha = 0.96;
     ctx.drawImage(webglCanvas, 0, 0, width, height);
+    ctx.filter = 'none';
+    ctx.globalAlpha = 1;
     ctx.restore();
 
     return snapshotCanvas.toDataURL('image/png');
@@ -734,7 +757,7 @@ export class VtoScene {
     this.hemiLight = null;
     this.keyLight = null;
     this.fillLight = null;
-    this.appliedEnvScale = -1;
+    this.appliedEnvIntensity = -1;
 
     if (this.renderer) {
       const canvas = this.renderer.domElement;

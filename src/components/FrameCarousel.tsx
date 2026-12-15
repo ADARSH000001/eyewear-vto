@@ -3,6 +3,7 @@ import type { FrameFamily } from '../types/catalog';
 interface FrameCarouselProps {
   families: FrameFamily[];
   activeFamilyId: string | null;
+  inline?: boolean;
   onSelectFamily: (family: FrameFamily) => void;
 }
 
@@ -16,6 +17,7 @@ function getDimensionsLabel(family: FrameFamily): string {
 export function FrameCarousel({
   families,
   activeFamilyId,
+  inline = false,
   onSelectFamily,
 }: FrameCarouselProps) {
   if (families.length === 0) return null;
@@ -24,7 +26,11 @@ export function FrameCarousel({
     <div
       role="listbox"
       aria-label="Frame models"
-      className="no-scrollbar flex items-stretch gap-2.5 overflow-x-auto px-4 py-2 md:grid md:grid-cols-2 md:overflow-visible md:py-0"
+      className={
+        inline
+          ? 'no-scrollbar flex items-stretch gap-2 overflow-x-auto'
+          : 'no-scrollbar flex items-stretch gap-2.5 overflow-x-auto px-4 py-2 md:grid md:grid-cols-2 md:overflow-visible md:py-0'
+      }
     >
       {families.map((family) => {
         const isSelected = family.id === activeFamilyId;

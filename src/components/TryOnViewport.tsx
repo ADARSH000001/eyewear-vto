@@ -5,7 +5,15 @@ import {
   useState,
   type MutableRefObject,
 } from 'react';
-import { Camera, Heart, Loader2, RefreshCw, Upload } from 'lucide-react';
+import {
+  Camera,
+  Heart,
+  Loader2,
+  Maximize2,
+  Minimize2,
+  RefreshCw,
+  Upload,
+} from 'lucide-react';
 import { CameraManager } from '../engine/cameraManager';
 import { FaceShapeStabilizer, classifyFaceShape } from '../engine/faceShapeAnalyzer';
 import { FaceTracker } from '../engine/faceTracker';
@@ -29,12 +37,14 @@ interface TryOnViewportProps {
   activeVariant: FrameVariant | null;
   activeCalibration: ModelCalibration | null;
   showHeadOccluder: boolean;
+  isExpanded: boolean;
   wishlisted: boolean;
   photoPreviewUrl: string | null;
   snapshotCaptureRef: MutableRefObject<(() => string | null) | null>;
   onSnapshot: () => void;
   onUploadPhoto: () => void;
   onToggleWishlist: () => void;
+  onToggleExpand: () => void;
   onFaceShapeDetected: (insight: FaceShapeInsight | null) => void;
   onCameraResumed?: () => void;
 }
@@ -60,12 +70,14 @@ export function TryOnViewport({
   activeVariant,
   activeCalibration,
   showHeadOccluder,
+  isExpanded,
   wishlisted,
   photoPreviewUrl,
   snapshotCaptureRef,
   onSnapshot,
   onUploadPhoto,
   onToggleWishlist,
+  onToggleExpand,
   onFaceShapeDetected,
   onCameraResumed,
 }: TryOnViewportProps) {
@@ -415,10 +427,14 @@ export function TryOnViewport({
         />
       )}
 
-      {/* Transparent WebGL layer for Three.js eyewear + occluder */}
+      {/* Transparent WebGL layer with optical softness & black-level blend matching webcam */}
       <div
         ref={canvasContainerRef}
         className="pointer-events-none absolute inset-0 z-10"
+        style={{
+          filter: 'blur(0.35px) contrast(0.94) saturate(0.95)',
+          opacity: 0.96,
+        }}
       />
 
       {/* Top HUD */}
@@ -442,29 +458,52 @@ export function TryOnViewport({
         )}
 
         <div className="flex flex-col items-end gap-1.5">
-          {photoPreviewUrl ? (
+          <div className="flex items-center gap-1.5">
+            {photoPreviewUrl ? (
+              <button
+                type="button"
+                onClick={() => void startCameraSession()}
+                className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-burgundy/25 bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-burgundy shadow-sm backdrop-blur-xs transition hover:bg-burgundy-tint"
+              >
+                <RefreshCw className="h-3 w-3" />
+                <span>Back to Live Camera</span>
+              </button>
+            ) : (
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-burgundy/15 bg-white/92 px-2.5 py-1 text-[11px] font-medium text-ink shadow-xs backdrop-blur-xs">
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    trackingStatus === 'tracking'
+                      ? 'bg-emerald-500'
+                      : trackingStatus === 'error'
+                        ? 'bg-red-500'
+                        : 'bg-burgundy'
+                  }`}
+                />
+                {STATUS_LABELS[trackingStatus]}
+              </div>
+            )}
+
             <button
               type="button"
-              onClick={() => void startCameraSession()}
-              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-burgundy/25 bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-burgundy shadow-sm backdrop-blur-xs transition hover:bg-burgundy-tint"
+              onClick={onToggleExpand}
+              aria-label={isExpanded ? 'Exit wide view' : 'Expand wide view'}
+              aria-pressed={isExpanded}
+              title={isExpanded ? 'Studio View' : 'Expand View'}
+              className="pointer-events-auto hidden items-center gap-1.5 rounded-full border border-burgundy/15 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-ink shadow-xs backdrop-blur-xs transition hover:border-burgundy/40 hover:text-burgundy md:inline-flex"
             >
-              <RefreshCw className="h-3 w-3" />
-              <span>Back to Live Camera</span>
+              {isExpanded ? (
+                <>
+                  <Minimize2 className="h-3.5 w-3.5" />
+                  <span>Studio</span>
+                </>
+              ) : (
+                <>
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  <span>Expand</span>
+                </>
+              )}
             </button>
-          ) : (
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-burgundy/15 bg-white/92 px-2.5 py-1 text-[11px] font-medium text-ink shadow-xs backdrop-blur-xs">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  trackingStatus === 'tracking'
-                    ? 'bg-emerald-500'
-                    : trackingStatus === 'error'
-                      ? 'bg-red-500'
-                      : 'bg-burgundy'
-                }`}
-              />
-              {STATUS_LABELS[trackingStatus]}
-            </div>
-          )}
+          </div>
 
           {(isModelLoading || isPhotoAnalyzing) && (
             <div className="inline-flex items-center gap-1.5 rounded-full bg-burgundy/90 px-2.5 py-1 text-[11px] font-medium text-white shadow-xs backdrop-blur-xs">
@@ -483,8 +522,12 @@ export function TryOnViewport({
         </div>
       </div>
 
-      {/* Desktop floating quick actions */}
-      <div className="pointer-events-none absolute right-4 bottom-4 z-30 hidden items-center gap-2 md:flex">
+      {/* Desktop floating quick actions (studio view) */}
+      <div
+        className={`pointer-events-none absolute right-4 bottom-4 z-30 hidden items-center gap-2 ${
+          isExpanded ? '' : 'md:flex'
+        }`}
+      >
         <button
           type="button"
           onClick={onSnapshot}
@@ -526,7 +569,11 @@ export function TryOnViewport({
       </div>
 
       {showCenterFaceHint && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 flex justify-center px-4">
+        <div
+          className={`pointer-events-none absolute inset-x-0 z-30 flex justify-center px-4 ${
+            isExpanded ? 'bottom-4 md:bottom-36' : 'bottom-4'
+          }`}
+        >
           <div className="rounded-full border border-burgundy/20 bg-white/92 px-4 py-1.5 text-xs font-medium text-burgundy shadow-sm backdrop-blur-xs">
             Center your face in the frame
           </div>
@@ -534,7 +581,11 @@ export function TryOnViewport({
       )}
 
       {photoPreviewUrl && photoNoFace && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-4 z-30 flex justify-center px-4">
+        <div
+          className={`pointer-events-none absolute inset-x-0 z-30 flex justify-center px-4 ${
+            isExpanded ? 'bottom-4 md:bottom-36' : 'bottom-4'
+          }`}
+        >
           <div className="rounded-full border border-burgundy/25 bg-white/95 px-4 py-1.5 text-xs font-medium text-burgundy shadow-sm backdrop-blur-xs">
             No face detected — try a clear front-facing photo
           </div>
