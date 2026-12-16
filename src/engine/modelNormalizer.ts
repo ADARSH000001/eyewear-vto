@@ -3,6 +3,9 @@ import * as THREE from 'three';
 const SOLID_ENV_INTENSITY = 0.55;
 const LENS_ENV_INTENSITY = 0.7;
 
+const TEMPLE_FADE_START = 0.58;
+const TEMPLE_FADE_END = 0.78;
+
 function isLensMesh(nodeName: string, material: THREE.Material): boolean {
   const combined = `${nodeName} ${material.name}`.toLowerCase();
   if (/lens|glass|optic/.test(combined)) return true;
@@ -32,7 +35,6 @@ function createLensSheenTexture(): THREE.CanvasTexture | null {
       const ny = (y / (size - 1)) * 2 - 1;
       for (let x = 0; x < size; x++) {
         const nx = (x / (size - 1)) * 2 - 1;
-        // Elliptical mask fading smoothly to 0 well before plane borders (no hard rectangle).
         const radial = Math.hypot(nx, ny);
         if (radial >= 0.92) continue;
 
@@ -41,7 +43,6 @@ function createLensSheenTexture(): THREE.CanvasTexture | null {
           1.6,
         );
 
-        // Soft diagonal anti-reflective sky-white highlight streak across upper-left to lower-right.
         const diagCoord = nx * 0.65 + ny * 0.76 + 0.12;
         const primaryStreak = Math.exp(-(diagCoord * diagCoord) / 0.09);
         const secondaryCoord = nx * 0.65 + ny * 0.76 - 0.42;
@@ -83,7 +84,6 @@ function createCurvedLensGeometry(width: number, height: number): THREE.PlaneGeo
     const y = pos.getY(i);
     const nx = x / halfW;
     const ny = y / halfH;
-    // Gentle wrap curvature matching eyewear front base curve.
     const zOffset = -0.0025 * (nx * nx + 0.45 * ny * ny);
     pos.setZ(i, zOffset);
   }
@@ -115,19 +115,64 @@ function createProceduralLenses(scaledSize: THREE.Vector3): THREE.Mesh[] {
   const leftLens = new THREE.Mesh(geometry, material);
   leftLens.name = 'ProceduralLensLeft';
   leftLens.position.set(-lensOffsetX, lensOffsetY, lensOffsetZ);
-  leftLens.renderOrder = 2;
+  leftLens.renderOrder = 3;
 
   const rightLens = new THREE.Mesh(geometry, material);
   rightLens.name = 'ProceduralLensRight';
   rightLens.position.set(lensOffsetX, lensOffsetY, lensOffsetZ);
-  rightLens.renderOrder = 2;
+  rightLens.renderOrder = 3;
 
   return [leftLens, rightLens];
+}
+
+function applyTempleTailFadeShader(
+  material: THREE.Material,
+  pivotFromLocal: THREE.Matrix4,
+  totalDepth: number,
+): void {
+  // Enable alpha blending while keeping depthWrite:true so 0..58% stays solid and 58..78% fades cleanly.
+  material.transparent = true;
+  material.depthWrite = true;
+  material.userData.templeFadeApplied = true;
+  material.userData.totalDepth = totalDepth;
+  material.customProgramCacheKey = () => 'secondeye-temple-fade-v1';
+
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uPivotFromLocalMatrix = { value: pivotFromLocal };
+    shader.uniforms.uTotalDepth = { value: totalDepth };
+
+    shader.vertexShader =
+      'uniform mat4 uPivotFromLocalMatrix;\nvarying float vNormalizedPivotZ;\n' +
+      shader.vertexShader.replace(
+        '#include <project_vertex>',
+        'vec4 sePivotPos = uPivotFromLocalMatrix * vec4( transformed, 1.0 );\n' +
+          'vNormalizedPivotZ = sePivotPos.z;\n' +
+          '#include <project_vertex>',
+      );
+
+    shader.fragmentShader =
+      'uniform float uTotalDepth;\nvarying float vNormalizedPivotZ;\n' +
+      shader.fragmentShader
+        .replace(
+          '#include <clipping_planes_fragment>',
+          '#include <clipping_planes_fragment>\n' +
+            'float seDepthRatio = clamp( -vNormalizedPivotZ / max( uTotalDepth, 0.0001 ), 0.0, 1.0 );\n' +
+            `if ( seDepthRatio > ${TEMPLE_FADE_END.toFixed(2)} ) discard;`,
+        )
+        .replace(
+          '#include <opaque_fragment>',
+          `float seTempleFade = 1.0 - smoothstep( ${TEMPLE_FADE_START.toFixed(2)}, ${TEMPLE_FADE_END.toFixed(2)}, seDepthRatio );\n` +
+            'diffuseColor.a *= seTempleFade;\n' +
+            '#include <opaque_fragment>',
+        );
+  };
 }
 
 function configurePbrMaterial(
   nodeName: string,
   material: THREE.Material,
+  pivotFromLocal: THREE.Matrix4,
+  totalDepth: number,
 ): boolean {
   const isLens = isLensMesh(nodeName, material);
 
@@ -136,6 +181,7 @@ function configurePbrMaterial(
       (material as THREE.MeshStandardMaterial).envMapIntensity = LENS_ENV_INTENSITY;
     }
     material.userData.baseEnvMapIntensity = LENS_ENV_INTENSITY;
+    material.userData.isLens = true;
 
     if (material instanceof THREE.MeshPhysicalMaterial && material.transmission > 0.05) {
       material.opacity = THREE.MathUtils.clamp(
@@ -153,6 +199,7 @@ function configurePbrMaterial(
       (material as THREE.MeshStandardMaterial).envMapIntensity = SOLID_ENV_INTENSITY;
     }
     material.userData.baseEnvMapIntensity = SOLID_ENV_INTENSITY;
+    material.userData.isLens = false;
 
     // Prevent KHR_materials_volume / transmission wash-out from turning opaque frames milky.
     if (material instanceof THREE.MeshPhysicalMaterial) {
@@ -163,10 +210,10 @@ function configurePbrMaterial(
     }
     const hasAlphaMap = 'alphaMap' in material && material.alphaMap !== null;
     if (!hasAlphaMap && material.opacity >= 0.95) {
-      material.transparent = false;
       material.opacity = 1;
-      material.depthWrite = true;
     }
+
+    applyTempleTailFadeShader(material, pivotFromLocal, totalDepth);
   }
 
   material.needsUpdate = true;
@@ -174,8 +221,9 @@ function configurePbrMaterial(
 }
 
 /**
- * Normalizes inconsistent GLB eyewear scales and centers the pivot at the nose bridge
- * (X = 0, Y ≈ 52% height, front rim at Z = 0, temple arms extending toward -Z).
+ * Normalizes inconsistent GLB eyewear scales, centers the pivot at the nose bridge
+ * (X = 0, Y ≈ 52% height, front rim at Z = 0, temple arms extending toward -totalDepth),
+ * and injects a smooth shader fade across 58%–78% of totalDepth to hide ear-hooks cleanly.
  */
 export function normalizeEyewearModel(
   rawScene: THREE.Group,
@@ -201,26 +249,49 @@ export function normalizeEyewearModel(
   rawScene.position.y -= scaledBox.min.y + scaledSize.y * 0.52;
   rawScene.position.z -= scaledBox.max.z;
 
+  const totalDepth = Math.max(scaledSize.z, 1e-4);
+
   const pivot = new THREE.Group();
   pivot.name = 'EyewearNormalizedRoot';
   pivot.renderOrder = 2;
+  pivot.userData.totalDepth = totalDepth;
   pivot.add(rawScene);
+  pivot.updateMatrixWorld(true);
 
   let hasTransparentLens = false;
+  const seenMaterials = new Set<THREE.Material>();
 
   pivot.traverse((node) => {
     if (!(node instanceof THREE.Mesh)) return;
     node.castShadow = false;
     node.receiveShadow = false;
-    node.renderOrder = 2;
+
+    const pivotFromLocal = node.matrixWorld.clone();
 
     if (Array.isArray(node.material)) {
-      node.material.forEach((mat) => {
-        if (configurePbrMaterial(node.name, mat)) hasTransparentLens = true;
+      node.material = node.material.map((mat) => {
+        const target = seenMaterials.has(mat) ? mat.clone() : mat;
+        seenMaterials.add(target);
+        if (configurePbrMaterial(node.name, target, pivotFromLocal, totalDepth)) {
+          hasTransparentLens = true;
+        }
+        return target;
       });
     } else if (node.material) {
-      if (configurePbrMaterial(node.name, node.material)) hasTransparentLens = true;
+      const target = seenMaterials.has(node.material)
+        ? node.material.clone()
+        : node.material;
+      seenMaterials.add(target);
+      node.material = target;
+      if (configurePbrMaterial(node.name, target, pivotFromLocal, totalDepth)) {
+        hasTransparentLens = true;
+      }
     }
+
+    const isLens = Array.isArray(node.material)
+      ? node.material.some((m) => m.userData.isLens)
+      : Boolean(node.material?.userData?.isLens);
+    node.renderOrder = isLens ? 3 : 2;
   });
 
   if (!hasTransparentLens) {

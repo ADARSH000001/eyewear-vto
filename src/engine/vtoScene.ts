@@ -329,7 +329,13 @@ export class VtoScene {
       normalized.renderOrder = 2;
       normalized.traverse((node) => {
         if (node instanceof THREE.Mesh) {
-          node.renderOrder = 2;
+          const isLens =
+            !Array.isArray(node.material) &&
+            Boolean(
+              node.material?.userData?.isProceduralLens ||
+                node.material?.userData?.isLens,
+            );
+          node.renderOrder = isLens ? 3 : 2;
         }
       });
       this.modelCache.set(variant.modelUrl, normalized);
@@ -533,7 +539,9 @@ export class VtoScene {
 
       for (const material of materials) {
         if (material && 'envMapIntensity' in material && !material.userData.isProceduralLens) {
-          const isTransparentLens = material.transparent && material.opacity < 0.9;
+          const isTransparentLens =
+            Boolean(material.userData.isLens) ||
+            (material.transparent && material.opacity < 0.9);
           (material as THREE.MeshStandardMaterial).envMapIntensity = isTransparentLens
             ? Math.min(0.85, envIntensity * 1.25)
             : envIntensity;
