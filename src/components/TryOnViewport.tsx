@@ -372,7 +372,11 @@ export function TryOnViewport({
       })
       .catch((error) => {
         if (cancelled) return;
-        console.error('[TryOnViewport] Failed to load model', activeVariant.modelUrl, error);
+        const message = error instanceof Error ? error.message : String(error);
+        console.error(
+          `[TryOnViewport] Failed to load model ${activeVariant.sku} (${activeVariant.modelUrl}): ${message}`,
+          error,
+        );
         setIsModelLoading(false);
         setModelError(`Unable to load ${activeVariant.sku}`);
       });

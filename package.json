@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "sync-catalog": "node scripts/sync-catalog.mjs",
+    "predev": "node scripts/sync-catalog.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/sync-catalog.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 5175"
   },

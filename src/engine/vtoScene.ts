@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type {
   FrameMeasurements,
@@ -10,6 +12,9 @@ import type { FacePose, FaceTrackingResult } from '../types/tracking';
 import { HeadOccluder } from './headOccluder';
 import { disposeObject3D, normalizeEyewearModel } from './modelNormalizer';
 import { PoseSmoother } from './poseSmoother';
+
+const DRACO_DECODER_PATH =
+  'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
 
 const MP_VERTICAL_FOV_DEG = 63;
 const DEFAULT_EYEWEAR_WIDTH_M = 0.142;
@@ -167,6 +172,7 @@ export class VtoScene {
   private appliedEnvIntensity = -1;
 
   private readonly loader = new GLTFLoader();
+  private dracoLoader: DRACOLoader | null = null;
   private readonly modelCache = new Map<string, THREE.Group>();
   private readonly poseSmoother = new PoseSmoother();
   private readonly headOccluder = new HeadOccluder();
@@ -195,10 +201,21 @@ export class VtoScene {
   constructor() {
     // Enable CORS loading for Cloudflare R2 and remote CDN .glb assets.
     this.loader.setCrossOrigin('anonymous');
+    this.initDecoders();
+  }
+
+  private initDecoders(): void {
+    if (!this.dracoLoader) {
+      this.dracoLoader = new DRACOLoader();
+      this.dracoLoader.setDecoderPath(DRACO_DECODER_PATH);
+      this.loader.setDRACOLoader(this.dracoLoader);
+    }
+    this.loader.setMeshoptDecoder(MeshoptDecoder);
   }
 
   mount(options: VtoSceneOptions): void {
     this.dispose();
+    this.initDecoders();
 
     const { container } = options;
     this.container = container;
@@ -324,21 +341,30 @@ export class VtoScene {
 
     let normalized = this.modelCache.get(variant.modelUrl);
     if (!normalized) {
-      const gltf = await this.loader.loadAsync(variant.modelUrl);
-      normalized = normalizeEyewearModel(gltf.scene, DEFAULT_EYEWEAR_WIDTH_M);
-      normalized.renderOrder = 2;
-      normalized.traverse((node) => {
-        if (node instanceof THREE.Mesh) {
-          const isLens =
-            !Array.isArray(node.material) &&
-            Boolean(
-              node.material?.userData?.isProceduralLens ||
-                node.material?.userData?.isLens,
-            );
-          node.renderOrder = isLens ? 3 : 2;
-        }
-      });
-      this.modelCache.set(variant.modelUrl, normalized);
+      try {
+        const gltf = await this.loader.loadAsync(variant.modelUrl);
+        normalized = normalizeEyewearModel(gltf.scene, DEFAULT_EYEWEAR_WIDTH_M);
+        normalized.renderOrder = 2;
+        normalized.traverse((node) => {
+          if (node instanceof THREE.Mesh) {
+            const isLens =
+              !Array.isArray(node.material) &&
+              Boolean(
+                node.material?.userData?.isProceduralLens ||
+                  node.material?.userData?.isLens,
+              );
+            node.renderOrder = isLens ? 3 : 2;
+          }
+        });
+        this.modelCache.set(variant.modelUrl, normalized);
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        console.error(
+          `[VtoScene] Failed to load model ${variant.sku} (${variant.modelUrl}): ${detail}`,
+          error,
+        );
+        throw error;
+      }
     }
 
     if (token !== this.activeLoadToken) return;
@@ -758,6 +784,9 @@ export class VtoScene {
     this.modelCache.clear();
 
     this.headOccluder.dispose();
+    this.dracoLoader?.dispose();
+    this.dracoLoader = null;
+    this.loader.setDRACOLoader(null);
     this.scene.clear();
     this.envRenderTarget?.dispose();
     this.envRenderTarget = null;

@@ -2,6 +2,171 @@
   "version": "1.0.0",
   "families": [
     {
+      "id": "M-1001",
+      "name": "M-1001",
+      "measurements": {
+        "lensWidthMm": 52,
+        "bridgeWidthMm": 17,
+        "templeLengthMm": 142
+      },
+      "variants": [
+        {
+          "sku": "M-1001-52-17-142-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1001-52-17-142-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1001-52-17-142-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1001-52-17-142-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1001-52-17-142-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-1001-52-17-142-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-1001-52-17-142-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-1001-52-17-142-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-1001-52-17-142-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-1001-52-17-142-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-1001-52-17-142-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1001-52-17-142-C12",
+          "colorCode": "C12",
+          "colorName": "Color C12",
+          "swatchHex": "#BE123C",
+          "modelUrl": "/models/M-1001-52-17-142-C12.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
       "id": "M-1002",
       "name": "M-1002",
       "measurements": {
@@ -10,6 +175,48 @@
         "templeLengthMm": 150
       },
       "variants": [
+        {
+          "sku": "M-1002-55-17-150-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1002-55-17-150-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1002-55-17-150-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1002-55-17-150-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1002-55-17-150-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1002-55-17-150-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
         {
           "sku": "M-1002-55-17-150-C4",
           "colorCode": "C4",
@@ -27,13 +234,1870 @@
       ]
     },
     {
+      "id": "M-1003",
+      "name": "M-1003",
+      "measurements": {
+        "lensWidthMm": 54,
+        "bridgeWidthMm": 19,
+        "templeLengthMm": 150
+      },
+      "variants": [
+        {
+          "sku": "M-1003-54-19-150-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1003-54-19-150-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1003-54-19-150-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1003-54-19-150-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1003-54-19-150-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1003-54-19-150-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1003-54-19-150-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1003-54-19-150-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1004",
+      "name": "M-1004",
+      "measurements": {
+        "lensWidthMm": 51,
+        "bridgeWidthMm": 16,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-1004-51-16-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1004-51-16-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1004-51-16-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1004-51-16-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1004-51-16-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1004-51-16-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1004-51-16-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-1004-51-16-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1004-51-16-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-1004-51-16-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1005",
+      "name": "M-1005",
+      "measurements": {
+        "lensWidthMm": 55,
+        "bridgeWidthMm": 15,
+        "templeLengthMm": 142
+      },
+      "variants": [
+        {
+          "sku": "M-1005-55-15-142-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1005-55-15-142-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1005-55-15-142-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1005-55-15-142-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1005-55-15-142-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1005-55-15-142-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1005-55-15-142-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1005-55-15-142-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1005-55-15-142-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-1005-55-15-142-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1005-55-15-142-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-1005-55-15-142-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1006",
+      "name": "M-1006",
+      "measurements": {
+        "lensWidthMm": 52,
+        "bridgeWidthMm": 15,
+        "templeLengthMm": 142
+      },
+      "variants": [
+        {
+          "sku": "M-1006-52-15-142-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1006-52-15-142-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1006-52-15-142-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1006-52-15-142-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1006-52-15-142-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1006-52-15-142-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1006-52-15-142-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-1006-52-15-142-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1006-52-15-142-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-1006-52-15-142-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1007",
+      "name": "M-1007",
+      "measurements": {
+        "lensWidthMm": 52,
+        "bridgeWidthMm": 17,
+        "templeLengthMm": 150
+      },
+      "variants": [
+        {
+          "sku": "M-1007-52-17-150-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1007-52-17-150-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1007-52-17-150-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1007-52-17-150-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1007-52-17-150-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1007-52-17-150-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1007-52-17-150-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1007-52-17-150-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1007-52-17-150-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-1007-52-17-150-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1008",
+      "name": "M-1008",
+      "measurements": {
+        "lensWidthMm": 55,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 150
+      },
+      "variants": [
+        {
+          "sku": "M-1008-55-18-150-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1008-55-18-150-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1008-55-18-150-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1008-55-18-150-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1008-55-18-150-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1008-55-18-150-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1008-55-18-150-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1008-55-18-150-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1009",
+      "name": "M-1009",
+      "measurements": {
+        "lensWidthMm": 49,
+        "bridgeWidthMm": 19,
+        "templeLengthMm": 137
+      },
+      "variants": [
+        {
+          "sku": "M-1009-49-19-137-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1009-49-19-137-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1009-49-19-137-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1009-49-19-137-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1009-49-19-137-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1009-49-19-137-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1009-49-19-137-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1009-49-19-137-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1009-49-19-137-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-1009-49-19-137-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1009-49-19-137-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-1009-49-19-137-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1010",
+      "name": "M-1010",
+      "measurements": {
+        "lensWidthMm": 52,
+        "bridgeWidthMm": 15,
+        "templeLengthMm": 142
+      },
+      "variants": [
+        {
+          "sku": "M-1010-53-18-150-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1010-53-18-150-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1010-52-15-142-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1010-52-15-142-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1010-53-18-150-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1010-53-18-150-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1010-52-15-142-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1010-52-15-142-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1011",
+      "name": "M-1011",
+      "measurements": {
+        "lensWidthMm": 54,
+        "bridgeWidthMm": 19,
+        "templeLengthMm": 150
+      },
+      "variants": [
+        {
+          "sku": "M-1011-54-19-150-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1011-54-19-150-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1011-54-19-150-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1011-54-19-150-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1011-54-19-150-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1011-54-19-150-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1011-54-19-150-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1011-54-19-150-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1011-54-19-150-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-1011-54-19-150-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1012",
+      "name": "M-1012",
+      "measurements": {
+        "lensWidthMm": 51,
+        "bridgeWidthMm": 20,
+        "templeLengthMm": 150
+      },
+      "variants": [
+        {
+          "sku": "M-1012-51-20-150-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1012-51-20-150-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1012-51-20-150-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1012-51-20-150-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1012-51-20-150-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1012-51-20-150-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1012-51-20-150-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1012-51-20-150-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1012-51-20-150-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-1012-51-20-150-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1012-51-20-150-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-1012-51-20-150-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1012-51-20-150-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-1012-51-20-150-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1012-51-20-150-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-1012-51-20-150-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1012-51-20-150-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-1012-51-20-150-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-1013",
+      "name": "M-1013",
+      "measurements": {
+        "lensWidthMm": 55,
+        "bridgeWidthMm": 17,
+        "templeLengthMm": 150
+      },
+      "variants": [
+        {
+          "sku": "M-1013-55-17-150-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-1013-55-17-150-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1013-55-17-150-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-1013-55-17-150-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1013-55-17-150-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-1013-55-17-150-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-1013-55-17-150-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-1013-55-17-150-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5001",
+      "name": "M-5001",
+      "measurements": {
+        "lensWidthMm": 52,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5001-52-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5001-52-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5001-52-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5001-52-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5001-52-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5001-52-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5001-52-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5001-52-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5001-52-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5001-52-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5001-52-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5001-52-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5001-52-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5003",
+      "name": "M-5003",
+      "measurements": {
+        "lensWidthMm": 50,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5003-50-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5003-50-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5003-50-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5003-50-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5003-50-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5003-50-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5003-50-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5003-50-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5003-50-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5003-50-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5003-50-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5003-50-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5003-50-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5005",
+      "name": "M-5005",
+      "measurements": {
+        "lensWidthMm": 50,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5005-50-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5005-50-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5005-50-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5005-50-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5005-50-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5005-50-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5005-50-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5005-50-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5005-50-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5005-50-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5005-50-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5005-50-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5005-50-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5007",
+      "name": "M-5007",
+      "measurements": {
+        "lensWidthMm": 48,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5007-48-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5007-48-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5007-48-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5007-48-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5007-48-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5007-48-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5007-48-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5007-48-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5007-48-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5007-48-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5007-48-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5007-48-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5007-48-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5009",
+      "name": "M-5009",
+      "measurements": {
+        "lensWidthMm": 48,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5009-48-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5009-48-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5009-48-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5009-48-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5009-48-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5009-48-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5009-48-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5009-48-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5009-48-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5009-48-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5009-48-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5009-48-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5009-48-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
       "id": "M-5011",
       "name": "M-5011",
       "measurements": {
         "lensWidthMm": 50,
+        "bridgeWidthMm": 18,
         "templeLengthMm": 140
       },
       "variants": [
+        {
+          "sku": "M-5011-50-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5011-50-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5011-50-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5011-50-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5011-50-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5011-50-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5011-50-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5011-50-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5011-50-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5011-50-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5011-50-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5011-50-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5011-50-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5011-50-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5011-50-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5011-50-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
         {
           "sku": "M-5011-50-140-C9",
           "colorCode": "C9",
@@ -55,6 +2119,7 @@
       "name": "M-5012",
       "measurements": {
         "lensWidthMm": 50,
+        "bridgeWidthMm": 18,
         "templeLengthMm": 140
       },
       "variants": [
@@ -71,6 +2136,1108 @@
             "offsetZ": 0,
             "rotationX": 0
           }
+        },
+        {
+          "sku": "M-5012-50-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5012-50-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5012-50-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5012-50-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5012-50-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5012-50-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5012-50-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5012-50-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5012-50-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5012-50-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5012-50-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5012-50-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5012-50-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5012-50-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5012-50-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5012-50-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5013",
+      "name": "M-5013",
+      "measurements": {
+        "lensWidthMm": 50,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5013-50-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5013-50-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5013-50-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5013-50-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5013-50-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5013-50-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5013-50-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5013-50-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5013-50-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5013-50-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5013-50-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5013-50-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5013-50-140-C12",
+          "colorCode": "C12",
+          "colorName": "Color C12",
+          "swatchHex": "#BE123C",
+          "modelUrl": "/models/M-5013-50-140-C12.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5015",
+      "name": "M-5015",
+      "measurements": {
+        "lensWidthMm": 48,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5015-48-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5015-48-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5015-48-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5015-48-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5015-48-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5015-48-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5015-48-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5015-48-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5015-48-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5015-48-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5015-48-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5015-48-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5015-48-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5016",
+      "name": "M-5016",
+      "measurements": {
+        "lensWidthMm": 50,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5016-50-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5016-50-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5016-50-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5016-50-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5016-50-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5016-50-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5016-50-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5016-50-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5016-50-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5016-50-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5016-50-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5016-50-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5016-50-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5016-50-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5016-50-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5016-50-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5016-50-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5016-50-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5017",
+      "name": "M-5017",
+      "measurements": {
+        "lensWidthMm": 46,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5017-46-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5017-46-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5017-46-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5017-46-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5017-46-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5017-46-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5017-46-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5017-46-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5017-46-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5017-46-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5017-46-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5017-46-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5017-46-140-C12",
+          "colorCode": "C12",
+          "colorName": "Color C12",
+          "swatchHex": "#BE123C",
+          "modelUrl": "/models/M-5017-46-140-C12.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5019",
+      "name": "M-5019",
+      "measurements": {
+        "lensWidthMm": 46,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5019-46-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5019-46-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5019-46-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5019-46-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5019-46-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5019-46-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5019-46-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5019-46-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5019-46-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5019-46-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5019-46-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5019-46-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5019-46-140-C12",
+          "colorCode": "C12",
+          "colorName": "Color C12",
+          "swatchHex": "#BE123C",
+          "modelUrl": "/models/M-5019-46-140-C12.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5021",
+      "name": "M-5021",
+      "measurements": {
+        "lensWidthMm": 46,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5021-46-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5021-46-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5021-46-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5021-46-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5021-46-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5021-46-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5021-46-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5021-46-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5021-46-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5021-46-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5021-46-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5021-46-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
         }
       ]
     },
@@ -79,6 +3246,7 @@
       "name": "M-5022",
       "measurements": {
         "lensWidthMm": 44,
+        "bridgeWidthMm": 18,
         "templeLengthMm": 140
       },
       "variants": [
@@ -256,6 +3424,459 @@
           "colorName": "Color C13",
           "swatchHex": "#475569",
           "modelUrl": "/models/M-5022-44-140-C13.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5023",
+      "name": "M-5023",
+      "measurements": {
+        "lensWidthMm": 44,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5023-44-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5023-44-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5023-44-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5023-44-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5023-44-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5023-44-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5023-44-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5023-44-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5023-44-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5023-44-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5023-44-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5023-44-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5023-44-140-C11.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5025",
+      "name": "M-5025",
+      "measurements": {
+        "lensWidthMm": 50,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5025-50-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5025-50-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5025-50-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5025-50-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5025-50-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5025-50-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5025-50-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5025-50-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5025-50-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5025-50-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5025-50-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5025-50-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5025-50-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5025-50-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5025-50-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5025-50-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-5026",
+      "name": "M-5026",
+      "measurements": {
+        "lensWidthMm": 50,
+        "bridgeWidthMm": 18,
+        "templeLengthMm": 140
+      },
+      "variants": [
+        {
+          "sku": "M-5026-50-140-C1",
+          "colorCode": "C1",
+          "colorName": "Color C1",
+          "swatchHex": "#1C1B1E",
+          "modelUrl": "/models/M-5026-50-140-C1.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C2",
+          "colorCode": "C2",
+          "colorName": "Color C2",
+          "swatchHex": "#6B1D2F",
+          "modelUrl": "/models/M-5026-50-140-C2.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C3",
+          "colorCode": "C3",
+          "colorName": "Color C3",
+          "swatchHex": "#8C6239",
+          "modelUrl": "/models/M-5026-50-140-C3.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C4",
+          "colorCode": "C4",
+          "colorName": "Color C4",
+          "swatchHex": "#5A3828",
+          "modelUrl": "/models/M-5026-50-140-C4.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C5",
+          "colorCode": "C5",
+          "colorName": "Color C5",
+          "swatchHex": "#3A5A6B",
+          "modelUrl": "/models/M-5026-50-140-C5.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C6",
+          "colorCode": "C6",
+          "colorName": "Color C6",
+          "swatchHex": "#A68B5B",
+          "modelUrl": "/models/M-5026-50-140-C6.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C7",
+          "colorCode": "C7",
+          "colorName": "Color C7",
+          "swatchHex": "#9CA3AF",
+          "modelUrl": "/models/M-5026-50-140-C7.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C8",
+          "colorCode": "C8",
+          "colorName": "Color C8",
+          "swatchHex": "#2F4F4F",
+          "modelUrl": "/models/M-5026-50-140-C8.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C9",
+          "colorCode": "C9",
+          "colorName": "Color C9",
+          "swatchHex": "#7C3AED",
+          "modelUrl": "/models/M-5026-50-140-C9.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C10",
+          "colorCode": "C10",
+          "colorName": "Color C10",
+          "swatchHex": "#B45309",
+          "modelUrl": "/models/M-5026-50-140-C10.glb",
+          "calibration": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "rotationX": 0
+          }
+        },
+        {
+          "sku": "M-5026-50-140-C11",
+          "colorCode": "C11",
+          "colorName": "Color C11",
+          "swatchHex": "#0F766E",
+          "modelUrl": "/models/M-5026-50-140-C11.glb",
           "calibration": {
             "scale": 1,
             "offsetX": 0,

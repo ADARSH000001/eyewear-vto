@@ -125,11 +125,24 @@ function createProceduralLenses(scaledSize: THREE.Vector3): THREE.Mesh[] {
   return [leftLens, rightLens];
 }
 
+function supportsStandardFadeChunks(material: THREE.Material): boolean {
+  return (
+    material instanceof THREE.MeshStandardMaterial ||
+    material instanceof THREE.MeshBasicMaterial ||
+    material instanceof THREE.MeshLambertMaterial ||
+    material instanceof THREE.MeshPhongMaterial
+  );
+}
+
 function applyTempleTailFadeShader(
   material: THREE.Material,
   pivotFromLocal: THREE.Matrix4,
   totalDepth: number,
 ): void {
+  if (!supportsStandardFadeChunks(material)) {
+    return;
+  }
+
   // Enable alpha blending while keeping depthWrite:true so 0..58% stays solid and 58..78% fades cleanly.
   material.transparent = true;
   material.depthWrite = true;
@@ -138,6 +151,14 @@ function applyTempleTailFadeShader(
   material.customProgramCacheKey = () => 'secondeye-temple-fade-v1';
 
   material.onBeforeCompile = (shader) => {
+    if (
+      !shader.vertexShader.includes('#include <project_vertex>') ||
+      !shader.fragmentShader.includes('#include <clipping_planes_fragment>') ||
+      !shader.fragmentShader.includes('#include <opaque_fragment>')
+    ) {
+      return;
+    }
+
     shader.uniforms.uPivotFromLocalMatrix = { value: pivotFromLocal };
     shader.uniforms.uTotalDepth = { value: totalDepth };
 
@@ -232,24 +253,35 @@ export function normalizeEyewearModel(
   rawScene.updateMatrixWorld(true);
   const rawBox = new THREE.Box3().setFromObject(rawScene);
   const rawSize = new THREE.Vector3();
-  rawBox.getSize(rawSize);
+  if (!rawBox.isEmpty()) {
+    rawBox.getSize(rawSize);
+  }
 
   const scaleFactor =
-    rawSize.x > 1e-6 ? targetWidthUnits / rawSize.x : 1;
+    Number.isFinite(rawSize.x) && rawSize.x > 1e-6
+      ? targetWidthUnits / rawSize.x
+      : 1;
   rawScene.scale.multiplyScalar(scaleFactor);
   rawScene.updateMatrixWorld(true);
 
   const scaledBox = new THREE.Box3().setFromObject(rawScene);
-  const scaledSize = new THREE.Vector3();
+  const scaledSize = new THREE.Vector3(targetWidthUnits, targetWidthUnits * 0.35, targetWidthUnits);
   const scaledCenter = new THREE.Vector3();
-  scaledBox.getSize(scaledSize);
-  scaledBox.getCenter(scaledCenter);
 
-  rawScene.position.x -= scaledCenter.x;
-  rawScene.position.y -= scaledBox.min.y + scaledSize.y * 0.52;
-  rawScene.position.z -= scaledBox.max.z;
+  if (!scaledBox.isEmpty()) {
+    scaledBox.getSize(scaledSize);
+    scaledBox.getCenter(scaledCenter);
+    rawScene.position.x -= Number.isFinite(scaledCenter.x) ? scaledCenter.x : 0;
+    rawScene.position.y -= Number.isFinite(scaledBox.min.y)
+      ? scaledBox.min.y + scaledSize.y * 0.52
+      : 0;
+    rawScene.position.z -= Number.isFinite(scaledBox.max.z) ? scaledBox.max.z : 0;
+  }
 
-  const totalDepth = Math.max(scaledSize.z, 1e-4);
+  const totalDepth = Math.max(
+    Number.isFinite(scaledSize.z) ? scaledSize.z : targetWidthUnits,
+    1e-4,
+  );
 
   const pivot = new THREE.Group();
   pivot.name = 'EyewearNormalizedRoot';
@@ -258,6 +290,7 @@ export function normalizeEyewearModel(
   pivot.add(rawScene);
   pivot.updateMatrixWorld(true);
 
+  const pivotWorldInverse = pivot.matrixWorld.clone().invert();
   let hasTransparentLens = false;
   const seenMaterials = new Set<THREE.Material>();
 
@@ -266,10 +299,22 @@ export function normalizeEyewearModel(
     node.castShadow = false;
     node.receiveShadow = false;
 
-    const pivotFromLocal = node.matrixWorld.clone();
+    if (
+      node.geometry instanceof THREE.BufferGeometry &&
+      node.geometry.attributes.position &&
+      !node.geometry.attributes.normal
+    ) {
+      node.geometry.computeVertexNormals();
+    }
+
+    const pivotFromLocal = new THREE.Matrix4().multiplyMatrices(
+      pivotWorldInverse,
+      node.matrixWorld,
+    );
 
     if (Array.isArray(node.material)) {
       node.material = node.material.map((mat) => {
+        if (!mat) return mat;
         const target = seenMaterials.has(mat) ? mat.clone() : mat;
         seenMaterials.add(target);
         if (configurePbrMaterial(node.name, target, pivotFromLocal, totalDepth)) {
@@ -289,7 +334,7 @@ export function normalizeEyewearModel(
     }
 
     const isLens = Array.isArray(node.material)
-      ? node.material.some((m) => m.userData.isLens)
+      ? node.material.some((m) => Boolean(m?.userData?.isLens))
       : Boolean(node.material?.userData?.isLens);
     node.renderOrder = isLens ? 3 : 2;
   });
@@ -309,7 +354,7 @@ export function disposeObject3D(root: THREE.Object3D): void {
 
   root.traverse((node) => {
     if (!(node instanceof THREE.Mesh)) return;
-    geometries.add(node.geometry);
+    if (node.geometry) geometries.add(node.geometry);
 
     const nodeMaterials = Array.isArray(node.material)
       ? node.material
