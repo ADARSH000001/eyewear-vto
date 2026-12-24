@@ -17,9 +17,9 @@ const REFERENCE_FRAME_WIDTH_MM = 135;
 const FACE_LOSS_GRACE_MS = 160;
 
 // Baseline seating offsets with natural optical pantoscopic tilt so frames hug the nose bridge and temples angle toward the ears.
-const BASE_SEAT_OFFSET_Y = -0.0045;
+const BASE_SEAT_OFFSET_Y = -0.0015;
 const BASE_SEAT_OFFSET_Z = -0.024;
-const BASE_SEAT_ROTATION_X = -0.09;
+const BASE_SEAT_ROTATION_X = -0.125;
 
 const MIN_EXPOSURE = 0.65;
 const MAX_EXPOSURE = 1.0;
@@ -146,8 +146,8 @@ function computeFrameWidthRatio(measurements?: FrameMeasurements): number {
     measurements.lensWidthMm * 2 + (measurements.bridgeWidthMm ?? 17) + 18;
   return THREE.MathUtils.clamp(
     opticalWidthMm / REFERENCE_FRAME_WIDTH_MM,
-    0.92,
-    1.08,
+    0.97,
+    1.06,
   );
 }
 
@@ -643,7 +643,7 @@ export class VtoScene {
     const templeSpan3DMeters = Math.hypot(spanX, spanY, spanZ);
 
     const targetFrameMeters =
-      templeSpan3DMeters * 0.94 * this.activeFrameWidthRatio;
+      templeSpan3DMeters * 0.99 * this.activeFrameWidthRatio;
     const scale = THREE.MathUtils.clamp(
       targetFrameMeters / DEFAULT_EYEWEAR_WIDTH_M,
       0.58,
