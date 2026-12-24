@@ -17,9 +17,9 @@ const REFERENCE_FRAME_WIDTH_MM = 135;
 const FACE_LOSS_GRACE_MS = 160;
 
 // Baseline seating offsets with natural optical pantoscopic tilt so frames hug the nose bridge and temples angle toward the ears.
-const BASE_SEAT_OFFSET_Y = -0.0015;
+const BASE_SEAT_OFFSET_Y = 0;
 const BASE_SEAT_OFFSET_Z = -0.024;
-const BASE_SEAT_ROTATION_X = -0.125;
+const BASE_SEAT_ROTATION_X = -0.065;
 
 const MIN_EXPOSURE = 0.65;
 const MAX_EXPOSURE = 1.0;
